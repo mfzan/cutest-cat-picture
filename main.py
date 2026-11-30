@@ -243,8 +243,8 @@ def build():
     fish = Image.new("RGBA", (W, W), (0, 0, 0, 0))
     fd = ImageDraw.Draw(fish)
     # forked tail (behind the body), dorsal fin, body (fish faces left)
-    fd.polygon([(s(688), s(742)), (s(802), s(678)), (s(758), s(770)),
-                (s(802), s(862)), (s(688), s(798))], fill=FISH_DARK)
+    fd.polygon([(s(688), s(748)), (s(782), s(696)), (s(748), s(770)),
+                (s(782), s(844)), (s(688), s(792))], fill=FISH_DARK)
     fd.polygon(ellipse_poly(s(512), s(770), 205, 88, -4), fill=FISH)
     fd.polygon(ellipse_poly(s(540), s(692), 58, 24, -10), fill=FISH_DARK)
     # pale belly
@@ -271,12 +271,13 @@ def build():
     draw = ImageDraw.Draw(img)
 
     # ---- paws wrapped over the fish ----------------------------------------------
-    for px, rot in ((398, -15), (626, 15)):
-        draw.polygon(ellipse_poly(s(px), s(806), 78, 56, rot), fill=CREAM)
-        draw.polygon(ellipse_poly(s(px), s(806), 78, 56, rot),
+    for px, rot in ((388, -15), (636, 15)):
+        draw.polygon(ellipse_poly(s(px), s(818), 78, 56, rot), fill=CREAM)
+        draw.polygon(ellipse_poly(s(px), s(818), 78, 56, rot),
                      outline=CREAM_DARK)
+        # toe lines sit on the paw itself, not dangling below it
         for k in (-1, 0, 1):
-            draw.line([(s(px + k * 22), s(830)), (s(px + k * 22), s(846))],
+            draw.line([(s(px + k * 22), s(826)), (s(px + k * 22), s(842))],
                       fill=CREAM_DARK, width=s(3))
 
     # ---- daisy crown on the forehead ----------------------------------------------
